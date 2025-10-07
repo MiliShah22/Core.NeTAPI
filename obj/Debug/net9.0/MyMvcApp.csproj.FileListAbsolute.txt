@@ -95,3 +95,4 @@
 /home/dmw01/code/MyMvcApp/obj/Debug/net9.0/MyMvcApp.pdb
 /home/dmw01/code/MyMvcApp/obj/Debug/net9.0/MyMvcApp.genruntimeconfig.cache
 /home/dmw01/code/MyMvcApp/obj/Debug/net9.0/ref/MyMvcApp.dll
+/home/dmw01/code/MyMvcApp/obj/Debug/net9.0/MyMvcApp.sourcelink.json

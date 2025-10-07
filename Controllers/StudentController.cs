@@ -5,6 +5,7 @@ using MyMvcApp.Models;
 namespace MyMvcApp.Controllers;
 
 [Route("api/[controller]")]
+//API Controller have a default functions that can validate fields if you just right required in DTO or models
 [ApiController]
 public class StudentController : ControllerBase
 {
@@ -77,8 +78,21 @@ public class StudentController : ControllerBase
 
     public ActionResult<StudentDTO> CreateStudent([FromBody] StudentDTO model)
     {
+        //If you comment the [ApiController] and validate field manually then you can use the below code
+        // if (!ModelState.IsValid)
+        //     return BadRequest(ModelState);
+
+
         if (model == null)
             return BadRequest();
+
+        //Custom Validation Directly adding error message to ModelState from controller
+
+        // if (model.AdmissionDate < DateTime.Now)
+        // {
+        //     ModelState.AddModelError("AdmissionDate Error", "Please enter the valid date");
+        //     return BadRequest(ModelState);
+        // }
         int lastId = StudentRepostitory.Students.LastOrDefault()?.Id ?? 0;
 
         Student student = new Student
@@ -90,8 +104,26 @@ public class StudentController : ControllerBase
         };
         StudentRepostitory.Students.Add(student);
         model.Id = student.Id;
-        return Ok(model);
+        //While you create new record use this status code 201
+        //it will return the URL in Header and created new record object as well
+        return CreatedAtRoute("GetStudentById", new { id = model.Id }, model);
+        //return Ok(model);
 
     }
-
+    [HttpPut("Update")]
+    public ActionResult<StudentDTO> UpdateStudent([FromBody] StudentDTO model)
+    {
+        if (model == null || model.Id <= 0)
+        {
+            return BadRequest();
+        }
+        var existStudent = StudentRepostitory.Students.Where(s => s.Id == model.Id).FirstOrDefault();
+        if (existStudent == null)
+            return NotFound();
+        existStudent.StudentName = model.StudentName;
+        existStudent.Address = model.Address;
+        existStudent.Email = model.Email;
+        // No content for the update record
+        return NoContent();
+    }
 }
