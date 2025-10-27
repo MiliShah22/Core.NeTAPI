@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using Microsoft.AspNetCore.JsonPatch;
 using Microsoft.AspNetCore.Mvc;
 using MyMvcApp.Models;
 
@@ -9,6 +10,11 @@ namespace MyMvcApp.Controllers;
 [ApiController]
 public class StudentController : ControllerBase
 {
+    private readonly ILogger<StudentController> _logger;
+    public StudentController(ILogger<StudentController> logger)
+    {
+        _logger = logger;
+    }
     //Use the Custom Route Name
     [HttpGet("All")]
     public IEnumerable<StudentDTO> GetStudents()
@@ -33,6 +39,7 @@ public class StudentController : ControllerBase
             Email = item.Email,
             Address = item.Address
         });
+        _logger.LogInformation("Get Student method calling");
         return students;
     }
     [HttpGet("{id:int}", Name = "GetStudentById")]
@@ -40,11 +47,15 @@ public class StudentController : ControllerBase
     {
         if (id <= 0)
         {
+            _logger.LogWarning("Id must be greater than 0 ");
             return BadRequest();
         }
         var student = StudentRepostitory.Students.Where(n => n.Id == id).FirstOrDefault();
         if (student == null)
+        {
+            _logger.LogError($"The student with id {id} not found");
             return NotFound($"The student with id {id} not found");
+        }
         return Ok(student);
     }
     [HttpGet]
@@ -124,6 +135,37 @@ public class StudentController : ControllerBase
         existStudent.Address = model.Address;
         existStudent.Email = model.Email;
         // No content for the update record
+        return NoContent();
+    }
+    [HttpPatch("{id:int}/UpdatePartial")]
+    public ActionResult<StudentDTO> UpdatePartialStudent(int id,[FromBody] JsonPatchDocument<StudentDTO> patchDocument)
+    {
+        //Create a log 
+        //Console.WriteLine($"PATCH hit: id={id}");
+        if (patchDocument == null || id <= 0)
+        {
+            return BadRequest();
+        }
+        var existStudent = StudentRepostitory.Students.Where(s => s.Id == id).FirstOrDefault();
+        if (existStudent == null)
+            return NotFound();
+
+        var studentDTO = new StudentDTO
+        {
+            Id = existStudent.Id,
+            StudentName = existStudent.StudentName,
+            Email = existStudent.Email,
+            Address = existStudent.Address
+        };
+        patchDocument.ApplyTo(studentDTO,ModelState);
+
+        if (!ModelState.IsValid)
+            return BadRequest(ModelState);
+
+        existStudent.StudentName = studentDTO.StudentName;
+        existStudent.Address = studentDTO.Address;
+        existStudent.Email = studentDTO.Email;
+        // No content for the update record 204 
         return NoContent();
     }
 }

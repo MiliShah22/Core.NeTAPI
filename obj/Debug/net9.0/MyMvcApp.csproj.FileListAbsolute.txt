@@ -96,3 +96,14 @@
 /home/dmw01/code/MyMvcApp/obj/Debug/net9.0/MyMvcApp.genruntimeconfig.cache
 /home/dmw01/code/MyMvcApp/obj/Debug/net9.0/ref/MyMvcApp.dll
 /home/dmw01/code/MyMvcApp/obj/Debug/net9.0/MyMvcApp.sourcelink.json
+/home/dmw01/code/MyMvcApp/bin/Debug/net9.0/Microsoft.AspNetCore.JsonPatch.dll
+/home/dmw01/code/MyMvcApp/bin/Debug/net9.0/Microsoft.AspNetCore.Mvc.NewtonsoftJson.dll
+/home/dmw01/code/MyMvcApp/bin/Debug/net9.0/Newtonsoft.Json.dll
+/home/dmw01/code/MyMvcApp/bin/Debug/net9.0/Newtonsoft.Json.Bson.dll
+/home/dmw01/code/MyMvcApp/obj/Debug/net9.0/MyMvcApp.csproj.AssemblyReference.cache
+/home/dmw01/code/MyMvcApp/obj/Debug/net9.0/MyMvcApp.csproj.Up2Date
+/home/dmw01/code/MyMvcApp/bin/Debug/net9.0/Microsoft.OpenApi.dll
+/home/dmw01/code/MyMvcApp/bin/Debug/net9.0/Swashbuckle.AspNetCore.Swagger.dll
+/home/dmw01/code/MyMvcApp/bin/Debug/net9.0/Swashbuckle.AspNetCore.SwaggerGen.dll
+/home/dmw01/code/MyMvcApp/bin/Debug/net9.0/Swashbuckle.AspNetCore.SwaggerUI.dll
+/home/dmw01/code/MyMvcApp/obj/Debug/net9.0/MyMvcApp.MvcApplicationPartsAssemblyInfo.cs
